@@ -1,58 +1,64 @@
-# Netlify Next.js + TypeScript + MUI Starter  
+# Home Ops Dashboard
 
-![Netlify Next.js + TS + MUI Starter](https://assets.stackbit.com/docs/ts-nextjs-starter-thumb.png)
+A simple local dashboard for household tasks, rooms, projects, device health, and notes.
 
-This is a minimal starting point for new Netlify projects with visual editing. It is built with Next.js, TypeScript, and [MUI](https://mui.com/), and is equipped with [visual editing capabilities](https://docs.netlify.com/visual-editor/visual-editing/). It uses markdown files as the the [Git Content Source](https://docs.netlify.com/create/content-sources/git/).
+There is no authentication and no database yet. The dashboard saves data in the browser with `localStorage`, which keeps the first version easy to understand and easy to change.
 
-**⚡ View demo:** [ts-mui-starter.netlify.app](https://ts-mui-starter.netlify.app/)
-
-## Deploying to Netlify
-
-If you click "Deploy to Netlify" button, it will create a new repo for you that looks exactly like this one, and sets that repo up immediately for deployment on Netlify.
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/netlify-templates/ts-mui-nextjs-starter)
-
-## Features
-
-This is meant to be a simple starting point that demonstrates the use of bringing your own component library, such as MUI.
-
-In addition to MUI support, this project contains the following:
-
-- **Flexible Pages:** Simple and flexible page model that lets editors add new pages.
-- **Basic Components:** A few basic components to add to new pages.
-- **Layout Elements:** Header and footer elements automatically added to pages.
-- **Component & Template Presets:** Predefined arrangements of content and components for faster editing. [Learn more](https://docs.netlify.com/create/content-presets/).
-- **TypeScript Support:** Components and content are type-safe. (See `types` directory for definitions.)
-
-## Getting Started
-
-The typical development process is to begin by working locally. Clone this repository, then run `npm install` in its root directory.
-
-Run the Next.js development server:
+## File structure
 
 ```txt
-cd ts-mui-nextjs-starter
+src/
+  components/
+    HomeOpsDashboard.tsx      Main dashboard UI, starter data, progress math, localStorage save/load
+  pages/
+    [[...slug]].tsx           Existing Next.js page route; shows HomeOpsDashboard on the home page
+```
+
+Other folders are still part of the original Next.js starter:
+
+```txt
+content/                      Markdown and JSON content for starter pages
+public/                       Static images and icons
+src/components/sections/      Existing starter sections used by non-dashboard pages
+src/utils/                    Theme and content helper code
+```
+
+## Run locally
+
+Install dependencies:
+
+```txt
+npm install
+```
+
+Start the app:
+
+```txt
 npm run dev
 ```
 
-Install the [Netlify Create CLI](https://www.npmjs.com/package/@stackbit/cli). Then open a new terminal window in the same project directory and run the Netlify Create Dev server:
+Open the local URL printed in your terminal, usually:
 
 ```txt
-npm install -g @stackbit/cli
-stackbit dev
+http://localhost:3000
 ```
 
-This outputs your own Netlify visual editor URL. Open this, register, or sign in, and you will be directed to the Netlify visual editor for your new project.
+## How local saving works
 
-![Next.js Dev + Netlify Create Dev](https://assets.stackbit.com/docs/next-dev-stackbit-dev.png)
+The dashboard uses this browser storage key:
 
-## Next Steps
+```txt
+home-ops-dashboard-data
+```
 
-Here are a few suggestions on what to do next if you're new to Netlify visual editor:
+When you check or uncheck tasks, the updated dashboard data is saved in your browser. If you open the app in a different browser or on a different computer, it starts with the sample data again.
 
-- Learn [how Netlify visual editor works](https://docs.netlify.com/visual-editor/overview/)
-- Check [Netlify visual editor reference documentation](https://visual-editor-reference.netlify.com/)
+## Easy places to expand later
 
-## Support
+- Add new starter tasks in `starterData.tasks`
+- Add rooms or zones in `starterData.rooms`
+- Add projects in `starterData.projects`
+- Add devices in `starterData.devices`
+- Add notes or links in `starterData.tutorials`
 
-If you get stuck along the way, get help in our [support forums](https://answers.netlify.com/).
+When the household is ready for shared accounts, the next step would be replacing `localStorage` with a small backend or database. For now, the app stays intentionally local and beginner-friendly.
